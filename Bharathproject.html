@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Fashion World — Fashion Retail</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --purple:#4b2a6a;
+      --purple-700:#3e2258;
+      --cream:#f6f1ea;
+      --grey:#8c8c8c;
+      --ink:#1f1f1f;
+      --card:#ffffff;
+      --radius:14px;
+      --shadow:0 10px 25px rgba(0,0,0,.08);
+    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--ink);background:#fff}
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+
+    /* NAV */
+    .nav{
+      position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid purple;
+    }
+    .nav-wrap{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;gap:12px}
+    .brand{font-family:"Playfair Display",serif;font-weight:700;letter-spacing:.08em;color:var(--purple)}
+    .menu{display:flex;gap:22px;align-items:center}
+    .menu a{font-weight:500;color:#333}
+    .menu a.btn{padding:10px 14px;border-radius:999px;background:var(--purple);color:#fff}
+    .burger{display:none}
+
+    /* HERO */
+    .hero{position:relative}
+    .hero img{width:100%;height:100vh;min-height:520px;object-fit:cover}
+    .hero-overlay{position:absolute;inset:0;display:grid;place-items:center}
+    .hero-card{;backdrop-filter:blur(2px);padding:36px 40px;border-radius:18px;text-align:center;max-width:720px}
+    .hero h1{font-family:"Playfair Display",serif;font-size:clamp(34px,5vw,56px);margin:0 0 10px}
+    .hero p{color:#444;margin:0 0 22px}
+    .btn{display:inline-block;padding:12px 20px;border-radius:999px;border:1px solid #ddd}
+    .btn.primary{background:var(--purple);border-color:var(--purple);color:#fff}
+
+    /* PURPLE INFO BAND */
+    .band{background:var(--purple);color:#fff}
+    .band-wrap{max-width:1200px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;padding:64px 18px}
+    .band h2{font-family:"Playfair Display",serif;font-size:clamp(28px,4vw,44px);margin:0}
+    .band p{color:#e9dff1}
+
+   .split-section {
+  display: flex;
+  height: 500px;
+  width: 100%;
+
+}
+
+.split-section.reverse {
+  flex-direction: row-reverse;
+}
+
+.split-image {
+  flex: 1;
+}
+
+.split-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.split-content {
+  flex: 1;
+  background: #faf7f2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px;
+}
+
+.split-content h2 {
+  font-size: 36px;
+  margin-bottom: 15px;
+  color: #2c2c2c;
+}
+
+.split-content p {
+  font-size: 16px;
+  max-width: 400px;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+.btn {
+  text-decoration: none;
+  background: #5b2d6f;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 4px;
+  font-size: 14px;
+  letter-spacing: 1px;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #3f1f4d;
+}
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .split-section,
+  .split-section.reverse {
+    flex-direction: column;
+  }
+
+  .split-content {
+    padding: 40px 20px;
+  }
+}
+
+
+    /* ACCESSORIES BANNER */
+    .banner{background:var(--purple);color:#fff;padding:90px 18px}
+    .banner .wrap{max-width:1200px;margin:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
+
+   /* ===== INFLUENCERS ===== */
+.influencers {
+  background: #5b2d6f;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.influencers h2 {
+  color: white;
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.influencer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.influencer-card {
+  overflow: hidden;
+}
+
+.influencer-card img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+}
+
+.influencer-card h4 {
+  margin: 15px 0 5px;
+  font-size: 16px;
+  font-family: Poppins; 
+  color: white;
+}
+
+.influencer-card p {
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-family: Poppins; 
+color:white;}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  .influencer-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.why-list {
+  margin-top: 20px;
+  padding-left: 0;
+  list-style-position: inside;
+}
+
+.why-list li {
+  margin-bottom: 12px;
+  font-size: 16px;
+  color: #444;
+  line-height: 1.6;
+  padding-left: 0;
+}
+
+    /* FOOTER */
+    footer{background:#111;color:#fff}
+    .foot{max-width:1200px;margin:auto;display:grid;grid-template-columns:1.2fr 1fr;gap:28px;padding:60px 18px}
+    .foot .brand{color:#caa7ff}
+    .social{display:flex;gap:14px;margin-top:10px}
+    .copy{border-top:1px solid #333;text-align:center;color:#aaa;padding:14px}
+
+    /* RESPONSIVE */
+    @media (max-width: 900px){
+      .band-wrap,.split,.banner .wrap,.why,.foot{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr}
+      .menu{display:none}
+      .burger{display:block}
+      .hero img{height:60vh}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-wrap">
+      <div class="brand"><a href="#home">BHARATH FASHION WORLD</a></div>
+      <div class="menu">
+        <a href="#home">Home</a>
+        <a href="#her">Collections</a>
+        <a href="#home">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a class="btn" href="#">Cart</a>
+      </div>
+      <div class="burger">☰</div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <img src="https://images.unsplash.com/photo-1508427953056-b00b8d78ebf5?q=80&w=2070&auto=format&fit=crop" alt="Hero">
+    <div class="hero-overlay">
+      <div class="hero-card">
+
+
+        <h1>Quick and hassle‑free shopping</h1>
+        <p>Discover timeless fashion pieces delivered fast.</p>
+<a href="#her" class="btn primary">Explore Collections</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND -->
+  <section class="band">
+    <div class="band-wrap">
+      <h2>An extension of your closet</h2>
+      <p>Bharath Fashion World offers same‑day or next‑day delivery within our service areas. Shop for whatever you feel like wearing and get it within 24 hours!</p>
+    </div>
+  </section>
+
+ <!-- ===== HER SECTION ===== -->
+<section id="her" class="split-section">
+  <div class="split-image">
+    <img src="https://images.unsplash.com/photo-1483181957632-8bda974cbc91?q=80&w=1170&auto=format&fit=crop" alt="Her Fashion">
+  </div>
+  <div class="split-content">
+    <h2>Clothes for Her</h2>
+    <p>Shop for classic or trendy pieces you can wear every day.</p>
+    <a href="#home" class="btn">SHOP NOW</a>
+  </div>
+</section>
+
+<!-- ===== HIM SECTION ===== -->
+<section id="him" class="split-section reverse">
+  <div class="split-image">
+    <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=1974&auto=format&fit=crop" alt="Him Fashion">
+  </div>
+  <div class="split-content">
+    <h2>Clothes for Him</h2>
+    <p>Look dashing while on the go with our casual wear items.</p>
+    <a href="#home" class="btn">SHOP NOW</a>
+  </div>
+</section>
+
+
+<!-- ===== ACCESSORIES ===== -->
+<section id="accessories" class="split-section">
+  <div class="split-image">
+    <img src="https://plus.unsplash.com/premium_photo-1723826753083-2309f7203ab1?q=80&w=2070&auto=format&fit=crop" alt="Accessories">
+  </div>
+  <div class="split-content">
+    <h2>Accessories</h2>
+    <p>Add shoes, bags, and more to complement your look.</p>
+    <a href="#home" class="btn">SHOP NOW</a>
+  </div>
+</section>
+
+ <!-- ===== INFLUENCERS SECTION ===== -->
+<section class="influencers">
+  <h2>Look who's wearing Fashion World!</h2>
+
+  <div class="influencer-grid">
+    <div class="influencer-card">
+      <img src="https://images.unsplash.com/photo-1708363390515-b402fffbe40b?q=80&w=765&auto=format&fit=crop" alt="Influencer 1">
+      <h4>Jordanna Philips</h4>
+      <p>(Jordanna’s Closet)</p>
+    </div>
+
+    <div class="influencer-card">
+      <img src="https://images.unsplash.com/photo-1632226390535-2f02c1a93541?q=80&w=764&auto=format&fit=crop" alt="Influencer 2">
+      <h4>Neli Tran</h4>
+      <p>(Actor and Model)</p>
+    </div>
+
+    <div class="influencer-card">
+      <img src="https://images.unsplash.com/photo-1641964624594-507742c47cfd?q=80&w=764&auto=format&fit=crop" alt="Influencer 3">
+      <h4>Agatha Lam</h4>
+      <p>(Host and Influencer)</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== WHY SECTION ===== -->
+<section id="about" class="split-section reverse">
+  <div class="split-image">
+    <img src="https://plus.unsplash.com/premium_photo-1664202526127-d8c35bc65efc?q=80&w=1170&auto=format&fit=crop" alt="Why Choose Us">
+  </div>
+  <div class="split-content left">
+    <h2>Why people love to shop at Bharath Fashion World</h2>
+    <ul class="why-list">
+      <li>Order before 2pm and get your purchase within the day.</li>
+      <li>Not your size? Avail our hassle-free return policy.</li>
+      <li>Get 24/7 customer support.</li>
+      <li>We support contactless payment and cash on delivery.</li>
+    </ul>
+  </div>
+</section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div id="contact" class="foot">
+      <div>
+        <div class="brand">BHARATH FASHION WORLD</div>
+        <p>Instagram · Facebook · Twitter</p>
+      </div>
+      <div>
+        <p>(123) 456 7890<br>hello@reallygreatsite.com</p>
+        <p>123 Anywhere St, Any City, State, Country</p>
+      </div>
+    </div>
+    <div class="copy">© 2026 Bharath Fashion World</div>
+  </footer>
+
+</body>
+</html>
